@@ -21,7 +21,7 @@ The profile page never creates accomplishments from job descriptions or inferred
 
 ## Reviewed resume import
 
-The first import input is pasted resume text already stored in the private profile. **Preview bullets** extracts only explicit bullet or numbered lines, preserves their wording, and omits exact duplicates of existing evidence. It does not interpret prose, infer skills, or generate new claims. The user selects statements to add to the editable profile draft and then saves the profile separately. Imported statements have category `Resume`, source `Pasted resume`, and status `NeedsReview`; they do not count as verified scoring evidence until the user reviews and changes their status. File upload, PDF/DOCX extraction, and semantic claim extraction remain outside this first slice.
+The first import input is pasted resume text already stored in the private profile. **Preview bullets** extracts only explicit bullet or numbered lines, preserves their wording, and omits exact duplicates of existing evidence. A bullet that wraps onto following lines (as pasted PDF text often does) stays one statement when the next line is indented deeper or starts in lowercase; blank lines, headings, and other prose end it, so a statement is not truncated into a different claim. It does not interpret prose, infer skills, or generate new claims. The user selects statements to add to the editable profile draft and then saves the profile separately. Imported statements have category `Resume`, source `Pasted resume`, and status `NeedsReview`; they do not count as verified scoring evidence until the user reviews and changes their status. File upload, PDF/DOCX extraction, and semantic claim extraction remain outside this first slice.
 
 ## Ownership and API
 
