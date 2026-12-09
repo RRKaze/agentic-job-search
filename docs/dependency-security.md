@@ -21,10 +21,19 @@ Validation with CI's Node.js 22.22.3: clean `npm ci`, all nine model/PWA tests, 
 
 The full development dependency audit currently reports eight findings (six high and two critical, including propagated findings) involving `braces`/Karma, `piscina`, and `source-map-js`. These are outside the production dependency audit and need a separate development-tooling update; the September full-audit result above is historical, not a current clean bill of health.
 
+## 2026-12-07 zod security update
+
+The production audit failed on `zod` 4.4.3 for [GHSA-mrhx-c7xc-m3w5](https://github.com/advisories/GHSA-mrhx-c7xc-m3w5) (high: memory exhaustion while validating oversized constrained collections). `@angular/forms` accepts `zod ^4.0.10`, but `@angular/cli` 22.1.8 pins exactly `zod@4.4.3`, so npm resolved one shared vulnerable copy. Moving `@angular/cli` and `@angular/build` to `~22.2.8` keeps the build tools on the framework's 22.2 line and resolves `zod@4.6.6`. `npm audit fix` was not used because it moved the build tools to 22.3, ahead of the framework.
+
+Validation: clean `npm ci`, model/PWA tests, Chrome component tests, production build, and `npm audit --omit=dev --audit-level=high` pass; the production audit reports zero vulnerabilities. No advisory suppression was added.
+
+The full development dependency audit now reports twelve findings (five high, seven moderate) involving the Karma test-server stack (`body-parser`, `engine.io`, `ws`, `qs`, `follow-redirects`) and `glob`. These remain outside the production gate and still need a separate development-tooling update.
+
 ## Controls
 
 - Node.js is pinned through `.nvmrc` and `package.json` engine metadata.
 - CI installs dependencies with `npm ci`.
+- Regenerate `package-lock.json` with the npm that ships with the pinned Node.js (CI: Node 22.22.3 / npm 10.9.8), for example `npx npm@10.9.8 install`. Newer npm releases can drop optional platform packages (such as `@emnapi/*`) from the lockfile, which makes CI's `npm ci` refuse it as out of sync.
 - CI fails on high or critical production dependency advisories.
 - Major framework upgrades must use Angular's migration tooling and pass the production build.
 
