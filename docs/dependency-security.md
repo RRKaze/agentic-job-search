@@ -33,6 +33,7 @@ The full development dependency audit now reports twelve findings (five high, se
 
 - Node.js is pinned through `.nvmrc` and `package.json` engine metadata.
 - CI installs dependencies with `npm ci`.
+- Regenerate `package-lock.json` with the npm that ships with the pinned Node.js (CI: Node 22.22.3 / npm 10.9.8), for example `npx npm@10.9.8 install`. Newer npm releases can drop optional platform packages (such as `@emnapi/*`) from the lockfile, which makes CI's `npm ci` refuse it as out of sync.
 - CI fails on high or critical production dependency advisories.
 - Major framework upgrades must use Angular's migration tooling and pass the production build.
 
